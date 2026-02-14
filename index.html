@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>University of Verenizia</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary: #1c2a4d;
+    --secondary: #c8a94c;
+    --light: #f4f6fb;
+    --dark: #111827;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: var(--light);
+    color: var(--dark);
+}
+
+header {
+    background: var(--primary);
+    color: white;
+    padding: 20px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-family: 'Playfair Display', serif;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 500;
+}
+
+nav a:hover {
+    color: var(--secondary);
+}
+
+.hero {
+    background: linear-gradient(rgba(28,42,77,0.8), rgba(28,42,77,0.8)),
+    url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 120px 10%;
+    text-align: center;
+}
+
+.hero h2 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.btn {
+    padding: 12px 25px;
+    background: var(--secondary);
+    color: var(--primary);
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #e6c76f;
+}
+
+section {
+    padding: 80px 10%;
+}
+
+.section-title {
+    font-size: 2rem;
+    margin-bottom: 40px;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+}
+
+.programs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+form {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 600px;
+    margin: auto;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+#responseBox {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 8px;
+    display: none;
+}
+
+.accepted {
+    background: #d4edda;
+    color: #155724;
+}
+
+.rejected {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.chatbot {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 300px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    overflow: hidden;
+}
+
+.chat-header {
+    background: var(--primary);
+    color: white;
+    padding: 10px;
+}
+
+.chat-body {
+    height: 200px;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.chat-input {
+    display: flex;
+}
+
+.chat-input input {
+    flex: 1;
+    border: none;
+    padding: 10px;
+}
+
+.chat-input button {
+    background: var(--secondary);
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: var(--primary);
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>University of Verenizia</h1>
+    <nav>
+        <a href="#programs">Programs</a>
+        <a href="#campus">Campus Life</a>
+        <a href="#apply">Apply</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <h2>Where Excellence Meets Ambition</h2>
+    <p>Established 1894 | Verenizia, Italy</p>
+    <br>
+    <button class="btn" onclick="scrollToApply()">Apply Now</button>
+</div>
+
+<section id="programs">
+    <h2 class="section-title">Our Programs</h2>
+    <div class="programs">
+        <div class="card">
+            <h3>School of Architecture</h3>
+            <p>Design the future with innovation and artistry.</p>
+        </div>
+        <div class="card">
+            <h3>Business & Economics</h3>
+            <p>Develop global leadership and strategic thinking.</p>
+        </div>
+        <div class="card">
+            <h3>Computer Sciences</h3>
+            <p>AI, Cybersecurity, Software Engineering and more.</p>
+        </div>
+        <div class="card">
+            <h3>Fine Arts</h3>
+            <p>Creativity meets technical mastery.</p>
+        </div>
+    </div>
+</section>
+
+<section id="campus">
+    <h2 class="section-title">Campus Life</h2>
+    <p style="text-align:center;">
+        120+ student clubs | Global exchange programs | State-of-the-art dormitories | Annual Midnight Gala
+    </p>
+</section>
+
+<section id="apply">
+    <h2 class="section-title">Application Portal</h2>
+    <form id="applicationForm">
+        <input type="text" id="name" placeholder="Full Name" required>
+        <input type="number" id="gpa" placeholder="GPA (0 - 4.0)" step="0.1" required>
+        <select id="program">
+            <option>Architecture</option>
+            <option>Business</option>
+            <option>Computer Science</option>
+            <option>Fine Arts</option>
+        </select>
+        <textarea id="essay" placeholder="Why should we accept you?" required></textarea>
+        <button type="submit" class="btn">Submit Application</button>
+        <div id="responseBox"></div>
+    </form>
+</section>
+
+<div class="chatbot">
+    <div class="chat-header">Verenizia Assistant</div>
+    <div class="chat-body" id="chatBody">
+        <p><strong>Assistant:</strong> Welcome to University of Verenizia! Ask me anything.</p>
+    </div>
+    <div class="chat-input">
+        <input type="text" id="chatInput" placeholder="Type here...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<footer>
+    © 2026 University of Verenizia | Excellence Since 1894
+</footer>
+
+<script>
+function scrollToApply() {
+    document.getElementById("apply").scrollIntoView({ behavior: "smooth" });
+}
+
+document.getElementById("applicationForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const gpa = parseFloat(document.getElementById("gpa").value);
+    const essay = document.getElementById("essay").value;
+    const responseBox = document.getElementById("responseBox");
+
+    responseBox.style.display = "block";
+
+    if (gpa >= 3.5 && essay.length > 50) {
+        responseBox.className = "accepted";
+        responseBox.innerHTML = `<h3>🎉 Congratulations, ${name}!</h3>
+        <p>We are thrilled to offer you admission to the University of Verenizia.</p>
+        <p>Your academic excellence and ambition reflect our values.</p>`;
+    } else {
+        responseBox.className = "rejected";
+        responseBox.innerHTML = `<h3>Dear ${name},</h3>
+        <p>After careful review, we regret to inform you that we cannot offer admission at this time.</p>
+        <p>We encourage you to reapply next year stronger than ever.</p>`;
+    }
+});
+
+function sendMessage() {
+    const input = document.getElementById("chatInput");
+    const chatBody = document.getElementById("chatBody");
+
+    if (input.value.trim() === "") return;
+
+    chatBody.innerHTML += `<p><strong>You:</strong> ${input.value}</p>`;
+
+    let reply = "Our admissions office will respond shortly.";
+
+    const msg = input.value.toLowerCase();
+
+    if (msg.includes("gpa")) {
+        reply = "Our competitive GPA average is 3.6.";
+    } else if (msg.includes("dorm")) {
+        reply = "Our dormitories are ranked among the finest in Europe.";
+    } else if (msg.includes("scholarship")) {
+        reply = "We offer merit-based and creative excellence scholarships.";
+    } else if (msg.includes("hello") || msg.includes("hi")) {
+        reply = "Greetings! How may I assist your academic journey?";
+    }
+
+    setTimeout(() => {
+        chatBody.innerHTML += `<p><strong>Assistant:</strong> ${reply}</p>`;
+        chatBody.scrollTop = chatBody.scrollHeight;
+    }, 500);
+
+    input.value = "";
+}
+</script>
+
+</body>
+</html>
